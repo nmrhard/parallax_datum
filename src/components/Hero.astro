@@ -1,0 +1,61 @@
+---
+import { heroImageUrl, heroVideoUrl } from "@/content/site";
+---
+
+<section
+  class="relative min-h-screen w-full max-w-[1440px] overflow-hidden"
+  aria-labelledby="hero-heading"
+>
+  <div class="absolute inset-0 z-0">
+    <video
+      class="absolute inset-0 h-full w-full object-cover"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster={heroImageUrl}
+      preload="metadata"
+    >
+      <source src={heroVideoUrl} type="video/mp4" />
+    </video>
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#0f172a]/90 to-[#0f172a]"
+      aria-hidden="true"
+    ></div>
+  </div>
+  <div
+    class="relative z-10 flex min-h-screen flex-col justify-center gap-6 px-6 py-24 md:px-[72px]"
+  >
+    <p
+      class="text-[10px] font-semibold tracking-[0.22em] text-pd-accent"
+    >
+      AI INFRASTRUCTURE FOR THE PHYSICAL WORLD
+    </p>
+    <div class="flex max-w-[700px] flex-col gap-[18px]">
+      <h1
+        id="hero-heading"
+        class="text-4xl font-bold leading-tight tracking-tight text-white md:text-[56px] md:leading-[1.1]"
+      >
+        From pixels to operational world models.
+      </h1>
+      <p class="max-w-[600px] text-lg leading-relaxed text-pd-muted">
+        We turn sensor imagery into structured intelligence and simulation-ready digital replicas —
+        at the speed and scale serious operators require.
+      </p>
+      <div class="flex flex-wrap items-center gap-3.5 pt-1">
+        <a
+          href="#contact"
+          class="inline-flex rounded-md bg-pd-accent px-[22px] py-3.5 text-sm font-semibold text-[#0A0F1C] no-underline transition-opacity hover:opacity-90"
+        >
+          Request access
+        </a>
+        <a
+          href="#platform"
+          class="inline-flex rounded-md border border-pd-border px-[22px] py-3.5 text-sm font-medium text-slate-200 no-underline transition-colors hover:border-pd-muted"
+        >
+          See the platform
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

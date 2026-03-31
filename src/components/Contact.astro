@@ -1,0 +1,162 @@
+---
+import { siteMeta } from "@/content/site";
+---
+
+<section
+  id="contact"
+  class="scroll-mt-24 border-t border-[#1e293b] bg-gradient-to-b from-[#0c1829] to-[#0a1628]"
+  aria-labelledby="contact-heading"
+>
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-8 px-6 py-14 md:px-[72px] md:py-14">
+    <div class="flex flex-col gap-3">
+      <h2
+        class="text-[11px] font-semibold uppercase tracking-[0.2em] text-pd-accent"
+        id="contact-heading"
+      >
+        Get in touch
+      </h2>
+      <p class="max-w-[720px] text-lg leading-snug text-pd-muted">
+        Tell us what you need — we will route your request to the right team.
+      </p>
+    </div>
+    <div class="flex flex-col gap-12 lg:flex-row lg:gap-12">
+      <div class="flex max-w-[420px] flex-col gap-[18px]">
+        <p class="text-[15px] font-semibold text-white">How we can help</p>
+        <ul class="list-none space-y-0 text-sm leading-[1.55] text-pd-muted">
+          <li>• Platform access and onboarding</li>
+          <li>• Demo with your imagery</li>
+          <li>• Security and compliance reviews</li>
+          <li>• Partnerships and integrations</li>
+        </ul>
+        <p class="text-sm text-pd-muted">
+          Prefer email?{" "}
+          <a
+            href={`mailto:${siteMeta.contactEmail}`}
+            class="text-pd-accent no-underline hover:underline"
+          >
+            {siteMeta.contactEmail}
+          </a>
+        </p>
+      </div>
+      <div class="min-w-0 flex-1">
+        <form
+          name="contact"
+          method="POST"
+          enctype="multipart/form-data"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="flex flex-col gap-[18px]"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hidden">
+            <label>
+              Don’t fill this out if you’re human: <input name="bot-field" />
+            </label>
+          </p>
+          <div
+            class="flex flex-col gap-4 rounded-xl border border-pd-border bg-pd-surface-elev p-7"
+          >
+            <p class="text-[13px] text-pd-muted">
+              Fill out the form — we will respond with next steps.
+            </p>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="first-name" class="text-xs text-pd-muted">First name</label>
+                <input
+                  id="first-name"
+                  name="first-name"
+                  type="text"
+                  autocomplete="given-name"
+                  placeholder="Jane"
+                  required
+                  class="h-11 rounded-md border border-pd-border bg-[#0F172A] px-3 text-sm text-white placeholder:text-slate-600 outline-none focus:ring-2 focus:ring-pd-accent/40"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="last-name" class="text-xs text-pd-muted">Last name</label>
+                <input
+                  id="last-name"
+                  name="last-name"
+                  type="text"
+                  autocomplete="family-name"
+                  placeholder="Doe"
+                  required
+                  class="h-11 rounded-md border border-pd-border bg-[#0F172A] px-3 text-sm text-white placeholder:text-slate-600 outline-none focus:ring-2 focus:ring-pd-accent/40"
+                />
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="phone" class="text-xs text-pd-muted">Phone <span aria-hidden="true">*</span></label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+1 555 010 2030"
+                required
+                class="h-11 rounded-md border border-pd-border bg-[#0F172A] px-3 text-sm text-white placeholder:text-slate-600 outline-none focus:ring-2 focus:ring-pd-accent/40"
+              />
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="email" class="text-xs text-pd-muted">Email <span aria-hidden="true">*</span></label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@organization.com"
+                required
+                class="h-11 rounded-md border border-pd-border bg-[#0F172A] px-3 text-sm text-white placeholder:text-slate-600 outline-none focus:ring-2 focus:ring-pd-accent/40"
+              />
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="message" class="text-xs text-pd-muted">Message <span aria-hidden="true">*</span></label>
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                required
+                placeholder="Describe your mission, data types, timelines, and any compliance constraints."
+                class="min-h-[120px] rounded-md border border-pd-border bg-[#0F172A] p-3 text-sm text-white placeholder:text-slate-600 outline-none focus:ring-2 focus:ring-pd-accent/40"
+              ></textarea>
+            </div>
+            <div
+              class="flex flex-col items-center gap-2 rounded-lg border border-dashed border-pd-border bg-[#0A0F1C]/50 px-5 py-5"
+            >
+              <label class="text-center text-[13px] font-semibold text-pd-muted" for="attachment">
+                Upload file (optional)
+              </label>
+              <input
+                id="attachment"
+                name="attachment"
+                type="file"
+                class="max-w-full cursor-pointer text-center text-xs text-pd-subtle file:mr-3 file:cursor-pointer file:rounded file:border-0 file:bg-pd-border file:px-3 file:py-2 file:text-xs file:text-white"
+              />
+              <p class="text-center text-xs text-pd-subtle">
+                Attach a one-pager or sample (max 10 MB). For large files, email us directly.
+              </p>
+            </div>
+            <p class="text-xs text-pd-muted">
+              You can also email{" "}
+              <a
+                href={`mailto:${siteMeta.contactEmail}`}
+                class="text-pd-accent no-underline hover:underline"
+              >
+                {siteMeta.contactEmail}
+              </a>{" "}
+              directly.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5">
+              <button
+                type="submit"
+                class="inline-flex rounded-md bg-pd-accent px-6 py-3.5 text-sm font-semibold text-[#0A0F1C] transition-opacity hover:opacity-90"
+              >
+                Send message
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

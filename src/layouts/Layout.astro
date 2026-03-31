@@ -1,0 +1,79 @@
+---
+import "@/styles/global.css";
+import { absoluteUrl, siteMeta, heroImageUrl } from "@/content/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Absolute or site-relative OG image URL */
+  ogImage?: string;
+}
+
+const { title = siteMeta.defaultTitle, description = siteMeta.defaultDescription, ogImage } =
+  Astro.props;
+
+const canonical = absoluteUrl(Astro.url.pathname === "" ? "/" : Astro.url.pathname);
+const rawOg = ogImage ?? heroImageUrl;
+const ogImageAbsolute = rawOg.startsWith("http") ? rawOg : absoluteUrl(rawOg);
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteMeta.name,
+    url: siteMeta.origin,
+    description: siteMeta.defaultDescription,
+    email: siteMeta.contactEmail,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteMeta.name,
+    url: siteMeta.origin,
+    description: siteMeta.defaultDescription,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: canonical,
+    isPartOf: { "@type": "WebSite", name: siteMeta.name, url: siteMeta.origin },
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#050810" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteMeta.name} />
+    <meta property="og:locale" content={siteMeta.locale} />
+    <meta property="og:image" content={ogImageAbsolute} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageAbsolute} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

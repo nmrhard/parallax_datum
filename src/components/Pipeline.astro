@@ -1,0 +1,54 @@
+<section class="w-full" aria-labelledby="pipeline-heading">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-2 px-6 pb-6 pt-2 md:px-[72px] md:pb-6 md:pt-2">
+    <h2
+      class="text-[11px] font-semibold uppercase tracking-[0.2em] text-pd-accent"
+      id="pipeline-heading"
+    >
+      From sensors to simulation
+    </h2>
+    <p class="max-w-[900px] text-lg leading-snug text-pd-muted">
+      A modular stack that meets you where your data is, then grows with your mission.
+    </p>
+  </div>
+  <div
+    class="mx-auto grid max-w-[1440px] grid-cols-1 gap-3.5 px-6 pb-12 md:grid-cols-3 lg:grid-cols-5 md:px-[72px] md:pb-12"
+  >
+    {
+      [
+        {
+          n: "01",
+          title: "SENSING",
+          body: "Satellite, aerial, drone, and ground sensor ingestion.",
+        },
+        {
+          n: "02",
+          title: "PERCEPTION",
+          body: "Detection, extraction, and analyst-guided model refinement.",
+        },
+        {
+          n: "03",
+          title: "WORLD MODEL",
+          body: "Distributed compute turns pixels into structured geometry and semantics.",
+        },
+        {
+          n: "04",
+          title: "REPLIKAS",
+          body: "Simulation-ready 3D environments from real-world evidence.",
+        },
+        {
+          n: "05",
+          title: "OPERATIONS",
+          body: "APIs, streams, and partner integrations for live workflows.",
+        },
+      ].map((step) => (
+        <article
+          class="flex h-[230px] flex-col gap-2.5 rounded-[10px] border border-pd-border bg-pd-surface-elev p-5"
+        >
+          <span class="font-mono text-xs font-bold text-pd-accent">{step.n}</span>
+          <h3 class="text-xs font-semibold tracking-[0.15em] text-[#F8FAFC]">{step.title}</h3>
+          <p class="text-xs leading-[1.45] text-pd-muted">{step.body}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

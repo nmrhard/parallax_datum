@@ -1,0 +1,44 @@
+---
+const links = [
+  { href: "#platform", label: "Platform" },
+  { href: "#imagery", label: "Imagery" },
+  { href: "#replikas", label: "Replikas" },
+  { href: "#contact", label: "Contact" },
+] as const;
+---
+
+<header
+  class="sticky top-0 z-50 w-full border-b border-[#1e293b] bg-[#050810]/85 backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 md:px-[72px]"
+  >
+    <a href="/" class="flex items-center gap-3 no-underline" aria-label="Parallax Datum home">
+      <span class="size-8 shrink-0 rounded-md bg-pd-accent" aria-hidden="true"></span>
+      <span
+        class="text-[13px] font-bold tracking-[0.2em] text-white"
+      >
+        PARALLAX DATUM
+      </span>
+    </a>
+    <nav
+      class="hidden items-center gap-7 md:flex"
+      aria-label="Primary"
+    >
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class="text-[13px] text-pd-muted no-underline transition-colors hover:text-white"
+        >
+          {l.label}
+        </a>
+      ))}
+    </nav>
+    <a
+      href="#contact"
+      class="inline-flex shrink-0 rounded-md bg-pd-accent px-[18px] py-2.5 text-center text-[12px] font-semibold text-[#0A0F1C] no-underline transition-opacity hover:opacity-90"
+    >
+      Request access
+    </a>
+  </div>
+</header>
