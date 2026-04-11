@@ -1,10 +1,5 @@
 ---
-const links = [
-  { href: "#platform", label: "Platform" },
-  { href: "#imagery", label: "Imagery" },
-  { href: "#replikas", label: "Replikas" },
-  { href: "#contact", label: "Contact" },
-] as const;
+import { navPrimaryLinks } from "@/content/nav";
 ---
 
 <header
@@ -28,7 +23,7 @@ const links = [
       class="hidden items-center gap-7 md:flex"
       aria-label="Primary"
     >
-      {links.map((l) => (
+      {navPrimaryLinks.map((l) => (
         <a
           href={l.href}
           class="text-[13px] text-pd-muted no-underline transition-colors hover:text-white"
