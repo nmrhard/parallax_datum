@@ -1,10 +1,5 @@
 ---
-const links = [
-  { href: "#platform", label: "Platform" },
-  { href: "#imagery", label: "Imagery" },
-  { href: "#replikas", label: "Replikas" },
-  { href: "#contact", label: "Contact" },
-] as const;
+import { navPrimaryLinks } from "@/content/nav";
 ---
 
 <header
@@ -14,18 +9,21 @@ const links = [
     class="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 md:px-[72px]"
   >
     <a href="/" class="flex items-center gap-3 no-underline" aria-label="Parallax Datum home">
-      <span class="size-8 shrink-0 rounded-md bg-pd-accent" aria-hidden="true"></span>
-      <span
-        class="text-[13px] font-bold tracking-[0.2em] text-white"
-      >
-        PARALLAX DATUM
+      <span class="w-[125px] shrink-0">
+        <img
+          src="/img/logo.svg"
+          alt="Parallax Datum logo"
+          class="block h-auto w-full"
+          width="180"
+          height="51"
+        />
       </span>
     </a>
     <nav
       class="hidden items-center gap-7 md:flex"
       aria-label="Primary"
     >
-      {links.map((l) => (
+      {navPrimaryLinks.map((l) => (
         <a
           href={l.href}
           class="text-[13px] text-pd-muted no-underline transition-colors hover:text-white"

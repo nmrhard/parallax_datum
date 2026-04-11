@@ -1,13 +1,5 @@
 ---
-const productLinks = [
-  { href: "#platform", label: "Platform" },
-  { href: "#imagery", label: "Imagery" },
-  { href: "#replikas", label: "Replikas" },
-] as const;
-const companyLinks = [
-  { href: "#contact", label: "Careers" },
-  { href: "#contact", label: "Privacy" },
-] as const;
+import { navCompanyLinks, navProductLinks } from "@/content/nav";
 ---
 
 <footer class="w-full bg-[#050810]">
@@ -21,7 +13,7 @@ const companyLinks = [
     <div class="flex flex-wrap gap-12">
       <div class="flex flex-col gap-2">
         <p class="text-[11px] font-semibold text-pd-muted">Product</p>
-        {productLinks.map((l) => (
+        {navProductLinks.map((l) => (
           <a
             href={l.href}
             class="text-xs text-pd-subtle no-underline transition-colors hover:text-white"
@@ -32,7 +24,7 @@ const companyLinks = [
       </div>
       <div class="flex flex-col gap-2">
         <p class="text-[11px] font-semibold text-pd-muted">Company</p>
-        {companyLinks.map((l) => (
+        {navCompanyLinks.map((l) => (
           <a
             href={l.href}
             class="text-xs text-pd-subtle no-underline transition-colors hover:text-white"
