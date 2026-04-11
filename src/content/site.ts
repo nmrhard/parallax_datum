@@ -18,8 +18,7 @@ export const siteMeta = {
 export const heroImageUrl =
   'https://images.unsplash.com/photo-1692178572939-a11022053d02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920';
 
-/** Remote demo loop; replace with `/hero.mp4` in public/ for production. */
-export const heroVideoUrl = 'public/video/14549090_1920_1080_30fps.mp4';
+export const heroVideoUrl = '/video/14549090_1920_1080_30fps.mp4';
 
 export function absoluteUrl(path: string): string {
   const base = siteMeta.origin.replace(/\/$/, '');
