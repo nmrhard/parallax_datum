@@ -107,15 +107,12 @@ const phoneDialSelectStyle = {
                 />
               </div>
             </div>
-            <div class="flex flex-col gap-1.5">
-              <span id="phone-label" class="text-xs text-pd-muted">
-                Phone <span aria-hidden="true">*</span>
-              </span>
-              <div class="flex min-w-0 gap-2">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="flex flex-col gap-1.5">
+                <label for="phone-dial" class="text-xs text-pd-muted">Country</label>
                 <select
                   id="phone-dial"
-                  aria-labelledby="phone-label"
-                  class="h-11 max-w-[min(100%,18rem)] min-w-[10rem] shrink-0 cursor-pointer appearance-none rounded-md border border-pd-border bg-[#0F172A] pr-8 pl-2 text-sm text-white outline-none focus:ring-2 focus:ring-pd-accent/40"
+                  class="h-11 cursor-pointer appearance-none rounded-md border border-pd-border bg-[#0F172A] pl-2 pr-8 text-sm text-white outline-none focus:ring-2 focus:ring-pd-accent/40"
                   style={phoneDialSelectStyle}
                 >
                   {
@@ -126,6 +123,9 @@ const phoneDialSelectStyle = {
                     ))
                   }
                 </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="phone-local" class="text-xs text-pd-muted">Phone number</label>
                 <input
                   id="phone-local"
                   type="tel"
@@ -135,12 +135,11 @@ const phoneDialSelectStyle = {
                   required
                   minlength="6"
                   maxlength="32"
-                  aria-labelledby="phone-label"
-                  class="h-11 min-w-0 flex-1 rounded-md border border-pd-border bg-[#0F172A] px-3 text-sm text-white placeholder:text-slate-600 outline-none focus:ring-2 focus:ring-pd-accent/40"
+                  class="h-11 rounded-md border border-pd-border bg-[#0F172A] px-3 text-sm text-white placeholder:text-slate-600 outline-none focus:ring-2 focus:ring-pd-accent/40"
                 />
               </div>
-              <input type="hidden" name="phone" id="phone-full" value="" />
             </div>
+            <input type="hidden" name="phone" id="phone-full" value="" />
             <div class="flex flex-col gap-1.5">
               <label for="email" class="text-xs text-pd-muted">Email <span aria-hidden="true">*</span></label>
               <input
@@ -218,7 +217,7 @@ const phoneDialSelectStyle = {
     const opt = dial.selectedOptions[0];
     const dialCode = opt?.dataset.dial ?? "+1";
     const digits = local.value.replace(/\D/g, "");
-    full.value = digits ? `${dialCode} ${local.value.trim()}` : "";
+    full.value = digits ? `${dialCode} ${digits}` : "";
   }
 
   dial?.addEventListener("change", mergePhone);
