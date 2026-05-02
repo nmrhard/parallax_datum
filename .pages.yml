@@ -1,0 +1,241 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: Site
+    type: file
+    path: src/content/site.json
+    format: json
+    fields:
+      - name: name
+        label: Site name
+        type: string
+      - name: tagline
+        type: string
+      - name: origin
+        label: Canonical origin (no trailing slash)
+        type: string
+      - name: defaultTitle
+        label: Default page title
+        type: string
+      - name: defaultDescription
+        label: Default meta description
+        type: text
+      - name: locale
+        label: Open Graph locale (e.g. en_US)
+        type: string
+      - name: twitterHandle
+        label: Twitter handle (without @)
+        type: string
+      - name: contactEmail
+        type: string
+      - name: heroImageUrl
+        label: Hero video poster image URL
+        type: string
+      - name: heroVideoUrl
+        label: Hero video path (site-relative)
+        type: string
+
+  - name: navigation
+    label: Navigation
+    type: file
+    path: src/content/nav.json
+    format: json
+    fields:
+      - name: productLinks
+        label: Product links (header + footer Product column)
+        type: object
+        list:
+          collapsible: true
+          summary: "{label} ({href})"
+        fields:
+          - name: href
+            type: string
+          - name: label
+            type: string
+      - name: companyLinks
+        label: Company links (footer)
+        type: object
+        list:
+          collapsible: true
+          summary: "{label}"
+        fields:
+          - name: href
+            type: string
+          - name: label
+            type: string
+      - name: contactLink
+        label: Extra primary nav link (e.g. Contact)
+        type: object
+        fields:
+          - name: href
+            type: string
+          - name: label
+            type: string
+
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/home.json
+    format: json
+    fields:
+      - name: header
+        type: object
+        fields:
+          - name: requestAccessLabel
+            type: string
+          - name: requestAccessHref
+            type: string
+      - name: footer
+        type: object
+        fields:
+          - name: brandName
+            type: string
+          - name: tagline
+            type: string
+      - name: hero
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: ctaPrimary
+            type: object
+            fields:
+              - name: label
+                type: string
+              - name: href
+                type: string
+          - name: ctaSecondary
+            type: object
+            fields:
+              - name: label
+                type: string
+              - name: href
+                type: string
+      - name: stats
+        type: object
+        fields:
+          - name: items
+            type: object
+            label: Stat blocks
+            list:
+              collapsible: true
+              summary: "{value}"
+            fields:
+              - name: value
+                type: string
+              - name: caption
+                type: text
+              - name: accentValue
+                label: Accent styling for value
+                type: boolean
+              - name: wideCaption
+                label: Wider caption column
+                type: boolean
+      - name: challenge
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+          - name: headline
+            type: text
+      - name: pipeline
+        type: object
+        fields:
+          - name: title
+            type: string
+          - name: intro
+            type: text
+          - name: steps
+            type: object
+            list:
+              collapsible: true
+              summary: "{title}"
+            fields:
+              - name: n
+                type: string
+              - name: title
+                type: string
+              - name: body
+                type: text
+      - name: products
+        type: object
+        fields:
+          - name: sectionEyebrow
+            type: string
+          - name: headline
+            type: string
+          - name: cards
+            type: object
+            list:
+              collapsible: true
+              summary: "{eyebrow}"
+            fields:
+              - name: id
+                label: HTML id (anchor)
+                type: string
+              - name: imageSrc
+                type: string
+              - name: imageAlt
+                type: string
+              - name: eyebrow
+                type: string
+              - name: paragraphs
+                type: text
+                list: true
+      - name: useCases
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+          - name: headline
+            type: string
+          - name: cases
+            type: object
+            list:
+              collapsible: true
+              summary: "{title}"
+            fields:
+              - name: title
+                type: string
+              - name: body
+                type: text
+      - name: trust
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: body
+            type: text
+      - name: contact
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+          - name: helpTitle
+            type: string
+          - name: helpItems
+            type: string
+            list: true
+          - name: preferEmailPrefix
+            type: string
+          - name: formIntro
+            type: text
+          - name: submitLabel
+            type: string
+          - name: uploadLabel
+            type: string
+          - name: uploadHint
+            type: text
+          - name: closingLinePrefix
+            type: string
+          - name: closingLineSuffix
+            type: string
