@@ -1,6 +1,9 @@
 ---
 import { phoneCountriesData } from "@/data/phoneCountries";
 import { siteMeta } from "@/content/site";
+import home from "@/content/home.json";
+
+const { contact } = home;
 
 function flagEmoji(iso2: string): string {
   const u = iso2.toUpperCase();
@@ -35,23 +38,22 @@ const phoneDialSelectStyle = {
         class="text-[11px] font-semibold uppercase tracking-[0.2em] text-pd-accent"
         id="contact-heading"
       >
-        Get in touch
+        {contact.heading}
       </h2>
       <p class="max-w-[720px] text-lg leading-snug text-pd-muted">
-        Tell us what you need — we will route your request to the right team.
+        {contact.intro}
       </p>
     </div>
     <div class="flex flex-col gap-12 lg:flex-row lg:gap-12">
       <div class="flex max-w-[420px] flex-col gap-[18px]">
-        <p class="text-[15px] font-semibold text-white">How we can help</p>
+        <p class="text-[15px] font-semibold text-white">{contact.helpTitle}</p>
         <ul class="list-none space-y-0 text-sm leading-[1.55] text-pd-muted">
-          <li>• Platform access and onboarding</li>
-          <li>• Demo with your imagery</li>
-          <li>• Security and compliance reviews</li>
-          <li>• Partnerships and integrations</li>
+          {contact.helpItems.map((item) => (
+            <li>• {item}</li>
+          ))}
         </ul>
         <p class="text-sm text-pd-muted">
-          Prefer email?{" "}
+          {contact.preferEmailPrefix}{" "}
           <a
             href={`mailto:${siteMeta.contactEmail}`}
             class="text-pd-accent no-underline hover:underline"
@@ -79,7 +81,7 @@ const phoneDialSelectStyle = {
             class="flex flex-col gap-4 rounded-xl border border-pd-border bg-pd-surface-elev p-7"
           >
             <p class="text-[13px] text-pd-muted">
-              Fill out the form — we will respond with next steps.
+              {contact.formIntro}
             </p>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div class="flex flex-col gap-1.5">
@@ -167,7 +169,7 @@ const phoneDialSelectStyle = {
               class="flex flex-col items-center gap-2 rounded-lg border border-dashed border-pd-border bg-[#0A0F1C]/50 px-5 py-5"
             >
               <label class="text-center text-[13px] font-semibold text-pd-muted" for="attachment">
-                Upload file (optional)
+                {contact.uploadLabel}
               </label>
               <input
                 id="attachment"
@@ -176,25 +178,25 @@ const phoneDialSelectStyle = {
                 class="max-w-full cursor-pointer text-center text-xs text-pd-subtle file:mr-3 file:cursor-pointer file:rounded file:border-0 file:bg-pd-border file:px-3 file:py-2 file:text-xs file:text-white"
               />
               <p class="text-center text-xs text-pd-subtle">
-                Attach a one-pager or sample (max 10 MB). For large files, email us directly.
+                {contact.uploadHint}
               </p>
             </div>
             <p class="text-xs text-pd-muted">
-              You can also email{" "}
+              {contact.closingLinePrefix}{" "}
               <a
                 href={`mailto:${siteMeta.contactEmail}`}
                 class="text-pd-accent no-underline hover:underline"
               >
                 {siteMeta.contactEmail}
               </a>{" "}
-              directly.
+              {contact.closingLineSuffix}
             </p>
             <div class="flex flex-wrap items-center gap-3.5">
               <button
                 type="submit"
                 class="inline-flex rounded-md bg-pd-accent px-6 py-3.5 text-sm font-semibold text-[#0A0F1C] transition-opacity hover:opacity-90"
               >
-                Send message
+                {contact.submitLabel}
               </button>
             </div>
           </div>

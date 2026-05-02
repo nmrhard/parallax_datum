@@ -1,5 +1,9 @@
 ---
+import home from "@/content/home.json";
+import { siteMeta } from "@/content/site";
 import { navPrimaryLinks } from "@/content/nav";
+
+const { header } = home;
 ---
 
 <header
@@ -8,7 +12,7 @@ import { navPrimaryLinks } from "@/content/nav";
   <div
     class="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 md:px-[72px]"
   >
-    <a href="/" class="flex items-center gap-3 no-underline" aria-label="Parallax Datum home">
+    <a href="/" class="flex items-center gap-3 no-underline" aria-label={`${siteMeta.name} home`}>
       <span class="w-[125px] shrink-0">
         <img
           src="/img/logo.svg"
@@ -33,10 +37,10 @@ import { navPrimaryLinks } from "@/content/nav";
       ))}
     </nav>
     <a
-      href="#contact"
+      href={header.requestAccessHref}
       class="inline-flex shrink-0 rounded-md bg-pd-accent px-[18px] py-2.5 text-center text-[12px] font-semibold text-[#0A0F1C] no-underline transition-opacity hover:opacity-90"
     >
-      Request access
+      {header.requestAccessLabel}
     </a>
   </div>
 </header>

@@ -1,5 +1,8 @@
 ---
+import home from "@/content/home.json";
 import { heroImageUrl, heroVideoUrl } from "@/content/site";
+
+const { hero } = home;
 ---
 
 <section
@@ -29,31 +32,30 @@ import { heroImageUrl, heroVideoUrl } from "@/content/site";
     <p
       class="text-[10px] font-semibold tracking-[0.22em] text-pd-accent"
     >
-      AI INFRASTRUCTURE FOR THE PHYSICAL WORLD
+      {hero.eyebrow}
     </p>
     <div class="flex max-w-[700px] flex-col gap-[18px]">
       <h1
         id="hero-heading"
         class="text-4xl font-bold leading-tight tracking-tight text-white md:text-[56px] md:leading-[1.1]"
       >
-        From pixels to operational world models.
+        {hero.title}
       </h1>
       <p class="max-w-[600px] text-lg leading-relaxed text-pd-muted">
-        We turn sensor imagery into structured intelligence and simulation-ready digital replicas —
-        at the speed and scale serious operators require.
+        {hero.description}
       </p>
       <div class="flex flex-wrap items-center gap-3.5 pt-1">
         <a
-          href="#contact"
+          href={hero.ctaPrimary.href}
           class="inline-flex rounded-md bg-pd-accent px-[22px] py-3.5 text-sm font-semibold text-[#0A0F1C] no-underline transition-opacity hover:opacity-90"
         >
-          Request access
+          {hero.ctaPrimary.label}
         </a>
         <a
-          href="#platform"
+          href={hero.ctaSecondary.href}
           class="inline-flex rounded-md border border-pd-border px-[22px] py-3.5 text-sm font-medium text-slate-200 no-underline transition-colors hover:border-pd-muted"
         >
-          See the platform
+          {hero.ctaSecondary.label}
         </a>
       </div>
     </div>

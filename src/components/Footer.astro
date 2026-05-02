@@ -1,5 +1,9 @@
 ---
+import home from "@/content/home.json";
+import { siteMeta } from "@/content/site";
 import { navCompanyLinks, navProductLinks } from "@/content/nav";
+
+const { footer } = home;
 ---
 
 <footer class="w-full bg-[#050810]">
@@ -7,8 +11,8 @@ import { navCompanyLinks, navProductLinks } from "@/content/nav";
     class="mx-auto flex max-w-[1440px] flex-col gap-10 px-6 py-8 pb-10 md:flex-row md:items-start md:justify-between md:px-[72px] md:py-8 md:pb-10"
   >
     <div class="flex max-w-[280px] flex-col gap-2.5">
-      <p class="text-xs font-bold tracking-[0.2em] text-white">PARALLAX DATUM</p>
-      <p class="text-xs leading-snug text-pd-subtle">World modeling infrastructure.</p>
+      <p class="text-xs font-bold tracking-[0.2em] text-white">{footer.brandName}</p>
+      <p class="text-xs leading-snug text-pd-subtle">{footer.tagline}</p>
     </div>
     <div class="flex flex-wrap gap-12">
       <div class="flex flex-col gap-2">
@@ -35,7 +39,7 @@ import { navCompanyLinks, navProductLinks } from "@/content/nav";
       </div>
     </div>
     <p class="text-[11px] text-[#475569] md:max-w-[300px] md:text-right">
-      © {new Date().getFullYear()} Parallax Datum. All rights reserved.
+      © {new Date().getFullYear()} {siteMeta.name}. All rights reserved.
     </p>
   </div>
 </footer>
