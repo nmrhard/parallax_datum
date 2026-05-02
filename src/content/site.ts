@@ -1,27 +1,25 @@
+import siteSource from "./site.json";
+
 /**
  * Single source for public URL, SEO defaults, and social preview.
- * Update `site` in astro.config.mjs when the production domain changes.
+ * Edit values in site.json (Pages CMS). Update `site` in astro.config.mjs when the production domain changes.
  */
 export const siteMeta = {
-  name: 'Parallax Datum',
-  tagline: 'AI infrastructure for the physical world',
-  /** Match astro.config.mjs `site` (no trailing slash) */
-  origin: 'https://parallaxdatum.com',
-  defaultTitle: 'Parallax Datum — From pixels to operational world models',
-  defaultDescription:
-    'We turn sensor imagery into structured intelligence and simulation-ready digital replicas — at the speed and scale serious operators require.',
-  locale: 'en_US',
-  twitterHandle: '',
-  contactEmail: 'hello@parallaxdatum.com',
+  name: siteSource.name,
+  tagline: siteSource.tagline,
+  origin: siteSource.origin,
+  defaultTitle: siteSource.defaultTitle,
+  defaultDescription: siteSource.defaultDescription,
+  locale: siteSource.locale,
+  twitterHandle: siteSource.twitterHandle,
+  contactEmail: siteSource.contactEmail,
 } as const;
 
-export const heroImageUrl =
-  'https://images.unsplash.com/photo-1692178572939-a11022053d02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920';
-
-export const heroVideoUrl = '/video/14549090_1920_1080_30fps.mp4';
+export const heroImageUrl = siteSource.heroImageUrl;
+export const heroVideoUrl = siteSource.heroVideoUrl;
 
 export function absoluteUrl(path: string): string {
-  const base = siteMeta.origin.replace(/\/$/, '');
-  const p = path.startsWith('/') ? path : `/${path}`;
+  const base = siteMeta.origin.replace(/\/$/, "");
+  const p = path.startsWith("/") ? path : `/${path}`;
   return `${base}${p}`;
 }

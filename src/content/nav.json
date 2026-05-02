@@ -1,0 +1,11 @@
+{
+  "productLinks": [
+    { "href": "#platform", "label": "Platform" },
+    { "href": "#aerial", "label": "Aerial" }
+  ],
+  "companyLinks": [
+    { "href": "#contact", "label": "Careers" },
+    { "href": "#contact", "label": "Privacy" }
+  ],
+  "contactLink": { "href": "#contact", "label": "Contact" }
+}

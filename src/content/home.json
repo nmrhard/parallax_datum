@@ -1,0 +1,145 @@
+{
+  "header": {
+    "requestAccessLabel": "Request access",
+    "requestAccessHref": "#contact"
+  },
+  "footer": {
+    "brandName": "PARALLAX DATUM",
+    "tagline": "World modeling infrastructure."
+  },
+  "hero": {
+    "eyebrow": "AI INFRASTRUCTURE FOR THE PHYSICAL WORLD",
+    "title": "From pixels to operational world models.",
+    "description": "We turn sensor imagery into structured intelligence and simulation-ready digital replicas — at the speed and scale serious operators require.",
+    "ctaPrimary": { "label": "Request access", "href": "#contact" },
+    "ctaSecondary": { "label": "See the platform", "href": "#platform" }
+  },
+  "stats": {
+    "items": [
+      {
+        "value": "7M+",
+        "caption": "km² analytical capacity / day (illustrative)"
+      },
+      {
+        "value": "TRILLIONS",
+        "caption": "of pixels in our reference pipelines",
+        "accentValue": true
+      },
+      {
+        "value": "100M+",
+        "caption": "infrastructure objects extractable at scale",
+        "wideCaption": true
+      },
+      {
+        "value": "99%",
+        "caption": "signal lost without automation (why we exist)"
+      }
+    ]
+  },
+  "challenge": {
+    "eyebrow": "THE PHYSICAL WORLD OUTRUNS HUMAN THROUGHPUT",
+    "headline": "Daily sensor volumes exceed what teams can interpret manually. Parallax Datum compresses sensing, structure, and action into a single operational loop."
+  },
+  "pipeline": {
+    "title": "From sensors to simulation",
+    "intro": "A modular stack that meets you where your data is, then grows with your mission.",
+    "steps": [
+      {
+        "n": "01",
+        "title": "SENSING",
+        "body": "Aerial photography, drone, and ground sensor ingestion."
+      },
+      {
+        "n": "02",
+        "title": "PERCEPTION",
+        "body": "Detection, extraction, and analyst-guided model refinement."
+      },
+      {
+        "n": "03",
+        "title": "WORLD MODEL",
+        "body": "Distributed compute turns pixels into structured geometry and semantics."
+      },
+      {
+        "n": "04",
+        "title": "REPLIKAS",
+        "body": "Simulation-ready 3D environments from real-world evidence."
+      },
+      {
+        "n": "05",
+        "title": "OPERATIONS",
+        "body": "APIs, streams, and partner integrations for live workflows."
+      }
+    ]
+  },
+  "products": {
+    "sectionEyebrow": "Core capabilities",
+    "headline": "Aerial photography for decision velocity.",
+    "cards": [
+      {
+        "id": "aerial",
+        "imageSrc": "https://images.unsplash.com/photo-1641388867126-75c2b1eb2857?auto=format&fit=crop&w=1200&q=80",
+        "imageAlt": "Aerial photography terrain capture for geospatial workflows",
+        "eyebrow": "Aerial photography platform",
+        "paragraphs": [
+          "Orthomosaics, temporal change, and object tracks packaged for teams that cannot wait for manual exploitation.",
+          "Contested links and sparse positioning: keep missions moving when GNSS truth is unreliable."
+        ]
+      },
+      {
+        "id": "aerial-coverage",
+        "imageSrc": "https://images.unsplash.com/photo-1641388867126-75c2b1eb2857?auto=format&fit=crop&w=1200&q=80",
+        "imageAlt": "Aerial survey pattern over terrain for orthomosaic and change detection",
+        "eyebrow": "Coverage, cadence, and quality",
+        "paragraphs": [
+          "Crewed aircraft, rotary UAS, and fixed-wing collections normalize into one pipeline—overlap, GSD, and ground control flow straight into orthomosaic and DSM products your analysts trust.",
+          "Schedule revisits for change detection, fuse multi-date stacks, and publish tiles or vector extracts without rebuilding your toolchain for every new sensor or vendor format.",
+          "When collection windows are tight, we prioritize what ships first: georeferenced mosaics, QA masks, and provenance so downstream perception and reporting stay auditable."
+        ]
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Operational domains",
+    "headline": "One platform spine. Many missions.",
+    "cases": [
+      {
+        "title": "High-frequency mapping",
+        "body": "Detect change across buildings, routes, and critical infrastructure. Ingest new imagery at wide area scale."
+      },
+      {
+        "title": "Physical AI training",
+        "body": "Structured, simulation-ready environments for models that must work in the real world."
+      },
+      {
+        "title": "Rapid crisis awareness",
+        "body": "Turn fresh captures into damage and mobility intelligence on timelines measured in hours, not weeks."
+      },
+      {
+        "title": "Synthetic environments",
+        "body": "Scalable worlds for autonomy and robotics — with grounding in real geography where required."
+      }
+    ]
+  },
+  "trust": {
+    "heading": "Built for urgency, not optics",
+    "body": "We come from building large worlds under constraints: performance budgets, messy inputs, and operators who cannot afford theater. Parallax Datum is engineered to ship quietly — then hold up when it matters."
+  },
+  "contact": {
+    "heading": "Get in touch",
+    "intro": "Tell us what you need — we will route your request to the right team.",
+    "helpTitle": "How we can help",
+    "helpItems": [
+      "Platform access and onboarding",
+      "Demo with your imagery",
+      "Security and compliance reviews",
+      "Partnerships and integrations"
+    ],
+    "preferEmailPrefix": "Prefer email?",
+    "formIntro": "Fill out the form — we will respond with next steps.",
+    "submitLabel": "Send message",
+    "uploadLabel": "Upload file (optional)",
+    "uploadHint": "Attach a one-pager or sample (max 10 MB). For large files, email us directly.",
+    "closingLinePrefix": "You can also email",
+    "closingLineSuffix": "directly."
+  }
+}

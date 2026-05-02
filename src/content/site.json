@@ -1,0 +1,12 @@
+{
+  "name": "Parallax Datum",
+  "tagline": "AI infrastructure for the physical world",
+  "origin": "https://parallaxdatum.com",
+  "defaultTitle": "Parallax Datum — From pixels to operational world models",
+  "defaultDescription": "We turn sensor imagery into structured intelligence and simulation-ready digital replicas — at the speed and scale serious operators require.",
+  "locale": "en_US",
+  "twitterHandle": "",
+  "contactEmail": "hello@parallaxdatum.com",
+  "heroImageUrl": "https://images.unsplash.com/photo-1692178572939-a11022053d02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920",
+  "heroVideoUrl": "/video/14549090_1920_1080_30fps.mp4"
+}
